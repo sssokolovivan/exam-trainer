@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подготовка к экзамену</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #111827;
+      --card: rgba(31, 41, 55, 0.92);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f9fafb;
+      --muted: #a7b0c0;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --secondary: #374151;
+      --secondary-hover: #4b5563;
+      --shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(245, 158, 11, 0.14), transparent 35rem),
+        var(--background);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    .app {
+      width: min(100%, 62rem);
+    }
+
+    .title {
+      margin: 0 0 1.25rem;
+      text-align: center;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      letter-spacing: -0.04em;
+    }
+
+    .card {
+      padding: clamp(1rem, 3vw, 1.75rem);
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      border-radius: 1.5rem;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(0.75rem);
+    }
+
+    .image-frame {
+      min-height: 16rem;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: #0b1020;
+    }
+
+    .painting {
+      display: block;
+      max-width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+    }
+
+    .controls {
+      min-height: 7.5rem;
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .author {
+      margin: 0;
+      color: var(--accent-hover);
+      font-size: clamp(1.9rem, 7vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .button {
+      min-width: min(100%, 15rem);
+      padding: 0.9rem 1.3rem;
+      border: 0;
+      border-radius: 999px;
+      color: #111827;
+      background: var(--accent);
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+
+    .button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid #fef3c7;
+      outline-offset: 4px;
+    }
+
+    .button--secondary {
+      color: var(--text);
+      background: var(--secondary);
+    }
+
+    .button--secondary:hover {
+      background: var(--secondary-hover);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 36rem) {
+      body {
+        padding: 0.75rem;
+      }
+
+      .card {
+        border-radius: 1rem;
+      }
+
+      .image-frame {
+        min-height: 12rem;
+      }
+
+      .painting {
+        max-height: 56vh;
+      }
+    }
+  [hidden]{display:none!important}
+.app{width:min(100%,56rem);min-width:0}
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{position:relative;text-align:left;padding:0;border-radius:20px;overflow:hidden;border:1px solid var(--card-border);background:var(--card);color:white;font:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.choice:hover,.choice:focus-visible{border-color:var(--accent);outline:2px solid var(--accent)}
+.cover{display:flex;height:clamp(110px,21vh,220px)}
+.cover img{flex:1;width:0;object-fit:cover}
+.label{display:flex;align-items:center;gap:14px;padding:18px 22px}
+.label strong{font-size:clamp(21px,3vw,28px);letter-spacing:-.03em}
+.label small,header{color:var(--muted);font-size:15px}
+.label b{margin-left:auto;color:var(--accent-hover);font-size:24px}
+
+.title{margin-bottom:22px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#back{cursor:pointer;color:var(--accent-hover);background:none;border:none;font:inherit;font-weight:bold;padding:10px 0}
+#mode{color:white;font-weight:bold}
+#answer p{margin:6px 0 0;color:#d4dae6;line-height:1.4}
+.author{font-size:clamp(23px,4vw,38px)}
+.painting{max-height: min(60vh,calc(100svh - 310px));min-height:120px}
+.image-frame{min-height: min(40vh,320px);grid-template-columns:minmax(0,1fr)}
+@media(max-width:650px){
+#menu{grid-template-columns:1fr;gap:12px}
+.choice{display:flex;align-items:stretch;border-radius:15px}
+.cover{width:31%;height:clamp(84px,14svh,125px)}
+.label{flex:1;flex-direction:column;align-items:start;justify-content:center;padding:12px;gap:6px}
+.label b{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.label strong{font-size:clamp(17px,5vw,23px)}
+.title{font-size:clamp(24px,6vw,30px)}
+
+}
+@media(min-width:651px){.cover{height:clamp(84px,15vh,165px)}.label{padding:14px 18px}.label strong{font-size:clamp(19px,2.6vw,26px)}}
+#review{background:linear-gradient(135deg,#483423,#212a39);border-color:#92632d;display:flex;flex-direction:column;justify-content:center}
+#review .label{width:100%;flex-direction:column;align-items:flex-start;gap:6px;padding-right:36px}
+#review b{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px}
+#review small{line-height:1.4;color:#ffe1ab}
+#review:disabled{cursor:default;outline:none;border-color:#655139}
+#tools,.actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#tools{justify-content:space-between;margin-bottom:12px}
+.minor{font:inherit;font-weight:600;font-size:15px;color:var(--text);border:1px solid #ffffff28;border-radius:22px;padding:10px 16px;background:#ffffff08;cursor:pointer}
+.minor:hover:enabled{background:var(--secondary-hover)}
+.minor:disabled{opacity:.45;cursor:default}
+#mark{color:#ffcc77;border-color:#f59e0b77;padding:13px 18px}
+
+#notice{color:#ffd899;text-align:center;font-size:14px}
+.controls{min-height:0;padding-top:16px}
+.painting{max-height:clamp(180px,calc(100svh - 350px),60vh)}
+#action{min-width:150px}
+@media(max-width:650px){#review .label{padding:16px 36px 16px 16px}.cover{height:clamp(76px,11svh,124px)}.actions{width:100%}.actions button{flex:auto}#mark,#action{font-size:14px;padding:13px 10px;min-width:0}header{font-size:14px}#mode{text-align:center}.minor{font-size:14px;padding:10px 12px}}
+.actions{width:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:14px}
+#action{grid-area:1/2;min-width:160px;justify-self:center}
+#action.button--secondary{background:#39634f;color:#f1faf5}
+#action.button--secondary:hover{background:#446f5b}
+#mark{grid-area:1/1;justify-self:end;font-size:13px;line-height:18px;padding:8px 15px;color:#fff1ef;border-color:#975d61;background:#753f46}
+#mark:hover{background:#854b51}
+#mark[aria-pressed=true]{background:#364457;color:#e2e8f0;border-color:#657387}#mark[aria-pressed=true]:hover{background:#46566b}
+@media(max-width:650px){
+.actions{grid-template-columns:1fr;gap:9px}
+#action{grid-area:1/1}
+#mark{grid-area:2/1;justify-self:center}
+}</style></head>
+
+<body><main class="app">
+<section id="home"><h1 class="title">Искусство Азии и Европы</h1>
+
+<div id="menu"></div></section>
+<section id="quiz" hidden>
+<header><button id="back">← Меню</button><span id="mode"></span><span id="count"></span></header>
+<div id="tools"><button class="minor" id="prev">← Назад</button><button class="minor" id="shuffle" title="Начать круг в новом порядке">Перемешать</button></div><div class="card"><div class="image-frame"><img class="painting" id="picture" alt="Работа для самопроверки"></div>
+<div class="controls"><div id="answer" aria-live="polite" hidden><div class="author" id="name"></div><p id="caption"></p></div>
+<div class="actions"><button class="minor" id="mark" hidden></button><button class="button" id="action"></button></div></div></div>
+</section><p hidden id="notice">Браузер не сохраняет отметки. Ошибки доступны до закрытия страницы.</p></main>
+<script>
+const works=[[0,"Ай Вэйвэй","Роняя вазу династии Хань, 1995","images/1.webp"],[0,"Ай Вэйвэй","Семена подсолнечника, 2010","images/2.webp"],[0,"Ван Гуанъи","С Моны Лизы, 1988","images/3.webp"],[0,"Гао Сяохуа","Почему, 1978","images/4.webp"],[0,"Дун Сивэнь","Рождение нации, 1949","images/5.webp"],[0,"К. М. Максимов","Портрет Ци Байши, 1956","images/6.webp"],[0,"","Китайская молодежь сердечно приветствует председателя Мао, 1966-1967","images/7.webp"],[0,"Ли Кэжань","Город Луэлян, 1956","images/8.webp"],[0,"Ли Кэжань","Дрезденские сумерки, 1957","images/9.webp"],[0,"Линь Фэнмянь","Берлинское кафе","images/10.webp"],[0,"Линь Фэнмянь","Гладиолусы","images/11.webp"],[0,"Линь Фэнмянь","Девушка с лотосом, 1960-е","images/12.webp"],[0,"Линь Фэнмянь","Осенний пейзаж","images/13.webp"],[0,"Ло Чжунли","Весенние шелкопряды, 1980","images/14.webp"],[0,"Ло Чжунли","Отец, 1980","images/15.webp"],[0,"Лэн Цзюнь","Мона Лиза, 2004","images/16.webp"],[0,"Лю Госун","«Какая она, Земля?», 1969","images/17.webp"],[0,"Лю Хайсу","Хуаншань (Желтые горы), 1980","images/18.webp"],[0,"","Открытие выставки «Китай/Авангард», февраль 1989","images/19.webp"],[0,"Пань Тяньшоу","Нарциссы","images/20.webp"],[0,"Пань Тяньшоу","Орёл на скале, 1960-е","images/21.webp"],[0,"Пань Тяньшоу","Осень, 1962","images/22.webp"],[0,"Пань Тяньшоу","Сидящие птицы, 1960-е","images/23.webp"],[0,"Пань Юйлян","Автопортрет","images/24.webp"],[0,"","Плакат «Китайско-советская дружба»","images/25.webp"],[0,"Лю Хайсу","Небесный храм","images/26.webp"],[0,"Гуань Цзылань","Портрет мисс Л","images/27.webp"],[0,"Сюй Бин","Книга От и до, 2012","images/28.webp"],[0,"Сюй Бин","Книга с земли от точки к точке, 2012","images/29.webp"],[0,"Сюй Бэйхун","Лошади, 1942","images/30.webp"],[0,"Сюй Бэйхун","Тагор","images/31.webp"],[0,"Тан Сяохэ","Вперед сквозь волны и ветер, 1974","images/32.webp"],[0,"Фан Лицзюнь","Лысые головы серия 2, № 3, 1992","images/33.webp"],[0,"Фу Баоши","Пейзаж, 1960","images/34.webp"],[0,"Хуан Биньхун","Горные домики осенью, 1950-е","images/35.webp"],[0,"Хуан Биньхун","Пейзаж в стиле Дун Цичана, 1940-е","images/36.webp"],[0,"Хэ Долин","Молодость, 1984","images/37.webp"],[0,"Хэ Долин","Уже пробудился весенний ветер, 1981","images/38.webp"],[0,"Цай Гоцян","Выставка Октябрь, Осень, 2017","images/39.webp"],[0,"Цай Гоцян","Лестница в небо","images/40.webp"],[0,"Цзян Чжаохэ","Беженцы","images/41.webp"],[0,"Цзян Чжаохэ","Уличные певцы, 1939","images/42.webp"],[0,"Ци Байши","Креветки","images/43.webp"],[0,"Чжан Сяоган","Родословная","images/44.webp"],[0,"Чжан Хуань","½ (одна вторая), 1998","images/45.webp"],[0,"Чжан Хуань","Эрмитажный Будда, 2020","images/46.webp"],[0,"Юэ Миньцзюнь","Казнь, 1995","images/47.webp"],[0,"Юэ Миньцзюнь","Современная терракотовая армия, 2006","images/48.webp"],[2,"Ким Хванги","Вселенная 05-IV-71 #200, 1971","images/49.webp"],[2,"Ким Хванги","Рондо, 1938","images/50.webp"],[2,"Ким Хванги","Слива и ваза, 1957","images/51.webp"],[2,"Ким Ынхо","Гадание, 1934","images/52.webp"],[2,"Ким Ынхо","Танец шаманок, 1922","images/53.webp"],[2,"Кимсучжа","Поттари, 1997","images/54.webp"],[2,"Ли Буль","Величественное великолепие, 1997","images/55.webp"],[2,"Ли Буль","Киборги W1-W4, 1998","images/56.webp"],[2,"Ли Инсон","Однажды осенью, 1934","images/57.webp"],[2,"Ли Кхведэ","В предчувствии. Автопортрет, 1940-е","images/58.webp"],[2,"Ли Кхведэ","Две девушки, 1941","images/59.webp"],[2,"Ли Кхведэ","Ситуация, 1938","images/60.webp"],[2,"Ли Кхвэдэ","Играющие в карты супруги, 1930-е","images/61.webp"],[2,"Ли Уфан (Ли Ухван)","Из линии, 1974","images/62.webp"],[2,"Ли Уфан","Трость титана, 2014","images/63.webp"],[2,"Ли Чжунсоп","Красный бык, 1953","images/64.webp"],[2,"Ли Чжунсоп","Танцующая семья, 1950-е","images/65.webp"],[2,"На Хесок","Автопортрет и фото, 1928","images/66.webp"],[2,"На Хесок","Берег озера в Сувоне, 1940-е","images/67.webp"],[2,"Пак Собо","Письмо № 050526, 2007","images/68.webp"],[2,"Пак Собо","Протоплазма № 1-62, 1962","images/69.webp"],[2,"Пак Сугын","Девочка с ребенком за спиной","images/70.webp"],[2,"Син Хакчоль","Посадка риса, 1987","images/71.webp"],[2,"Юн Мённо","Живопись М.15, 1963","images/72.webp"],[1,"Курода Сэйки","У озера (Kohan)","images/73.webp"],[1,"Ёкояма Тайкан","Колесо жизни (фрагмент свитка), 1923","images/74.webp"],[1,"Ёсихара Дзиро","Без названия (Гутай), 1965","images/75.webp"],[1,"Ватанабэ Сёдзабуро","Закат в западном парке (Син Ханга)","images/76.webp"],[1,"","Журнал «Маво», 1925","images/77.webp"],[1,"Ири и Тосико Маруки","Ужасы Хиросимы (3. Вода), 1950","images/78.webp"],[1,"Ито Синсуй","Перед зеркалом, 1916","images/79.webp"],[1,"Курода Сэйки","Утренний туалет, 1893","images/80.webp"],[1,"Нобуо Сэкинэ","Фаза — Мать-Земля, 1968","images/81.webp"],[1,"Осаму Тэдзука","Astroboy","images/82.webp"],[1,"Осаму Тэдзука","Метрополис, 1949","images/83.webp"],[1,"Сабуро Мураками","Перформанс Пассаж, 1956","images/84.webp"],[1,"Такаси Мураками","500 архатов, 2012","images/85.webp"],[1,"Такаси Мураками","Автопортрет художника в стрессе, 2012","images/86.webp"],[1,"Такэути Сэйко","Лев, 1901","images/87.webp"],[1,"Фудзисима Такэдзи","Бабочки, 1904","images/88.webp"],[1,"Хасуй Кавасэ","Храм Дзодзё-дзи, 1925 (Син Ханга)","images/89.webp"],[1,"Цугухару Фудзита","Автопортрет, 1926","images/90.webp"],[1,"Цугухару Фудзита","Девушка с котом на пляже, 1950","images/91.webp"],[1,"Яёй Кусама","Комната облитерации, 2011","images/92.webp"],[1,"Яёй Кусама","Одержимость точками","images/93.webp"],[1,"Яёй Кусама","Сад нарциссов на Венецианской биеннале, 1966","images/94.webp"],[1,"Ямамото Канаэ","Рыбак, 1904 (Сосаку ханга)","images/95.webp"],[1,"Янасэ Масаму","Лицо буржуазии, 1924","images/96.webp"],[1,"Янасэ Масаму","Майское утро и я перед завтраком, 1923","images/97.webp"],[3,"Гюстав Моро","Эдип и Сфинкс, 1864","images/98.webp"],[3,"Пьер Сесиль Пюви де Шаванн","Бедный рыбак, 1881","images/99.webp"],[3,"Морис Дени","Фигуры в весеннем пейзаже (Священная роща), 1897","images/100.webp"],[3,"Данте Габриэль Россетти","Юность Девы Марии, 1848–1849","images/101.webp"],[3,"Джон Эверетт Милле","Мариана, 1851","images/102.webp"],[3,"Эдуар Мане","Завтрак на траве, 1863","images/103.webp"],[3,"Эдуар Мане","Олимпия, 1863","images/104.webp"],[3,"Эдуар Мане","Бар в «Фоли-Бержер», 1882","images/105.webp"],[3,"Клод Моне","Впечатление. Восходящее солнце, 1872","images/106.webp"],[3,"Клод Моне","Пруд в Монжероне, Ок, 1876","images/107.webp"],[3,"Клод Моне","Руанский собор вечером, 1894","images/108.webp"],[3,"Камиль Писсарро","Оперный проезд в Париже, 1898","images/109.webp"],[3,"Камиль Писсарро","Бульвар Монмартр в Париже, 1897","images/110.webp"],[3,"Пьер Огюст Ренуар","Бал в Мулен де ла Галетт, 1876","images/111.webp"],[3,"Пьер Огюст Ренуар","Девушка с веером, 1881","images/112.webp"],[3,"Пьер Огюст Ренуар","Портрет актрисы Жанны Самари, 1877","images/113.webp"],[3,"Пьер Огюст Ренуар","Ребенок с кнутиком, 1885","images/114.webp"],[3,"Эдгар Дега","Площадь Согласия, 1875","images/115.webp"],[3,"Эдгар Дега","Голубые танцовщицы, 1897","images/116.webp"],[3,"Жорж-Пьер Сёра","Воскресный день на острове Гранд-Жатт, 1884–1886","images/117.webp"],[3,"Поль Сезанн","Девушка у пианино (Увертюра к «Тангейзеру»), Ок, 1868","images/118.webp"],[3,"Поль Сезанн","Натюрморт с драпировкой, Ок, 1895","images/119.webp"],[3,"Поль Сезанн","Пьеро и Арлекин, Ок, 1895","images/120.webp"],[3,"Поль Сезанн","Курильщик, между 1890 и 1892","images/121.webp"],[3,"Поль Сезанн","Большие купальщицы, 1898–1905","images/122.webp"],[3,"Поль Гоген","Кафе в Арле, 1888","images/123.webp"],[3,"Поль Гоген","Видение после проповеди, 1888","images/124.webp"],[3,"Поль Гоген","Женщина, держащая плод, 1893","images/125.webp"],[3,"Поль Гоген","А, ты ревнуешь? 1892","images/126.webp"],[3,"Поль Гоген","Откуда мы пришли? Кто мы? Куда мы идём? 1897–1898","images/127.webp"],[3,"Винсент ван Гог","Подсолнухи, 1888","images/128.webp"],[3,"Винсент ван Гог","Ночное кафе, 1888","images/129.webp"],[3,"Винсент ван Гог","Автопортрет с отрезанным ухом и трубкой, 1889","images/130.webp"],[3,"Винсент ван Гог","Куст, 1889","images/131.webp"],[3,"Винсент ван Гог","Звёздная ночь, 1889","images/132.webp"],[3,"Винсент ван Гог","Пшеничное поле с воронами, 1890","images/133.webp"],[3,"Анри Матисс","Красная комната, 1908","images/134.webp"],[3,"Анри Матисс","Разговор, между 1908 и 1912","images/135.webp"],[3,"Анри Матисс","Танец, 1910","images/136.webp"],[3,"Анри Матисс","Музыка, 1910","images/137.webp"],[3,"Анри Матисс","Семейный портрет, 1911","images/138.webp"],[3,"Пабло Пикассо","Любительница абсента, 1901","images/139.webp"],[3,"Пабло Пикассо","Две сестры (Свидание), 1902","images/140.webp"],[3,"Пабло Пикассо","Девочка на шаре, 1905","images/141.webp"],[3,"Пабло Пикассо","Авиньонские девицы, 1907","images/142.webp"],[3,"Пабло Пикассо","Женщина с веером, 1907","images/143.webp"],[3,"Пабло Пикассо","Моя прекрасная. Женщина с гитарой, 1912","images/144.webp"],[3,"Пабло Пикассо","Столик в кафе (Бутылка перно), 1912","images/145.webp"],[3,"Пабло Пикассо","Герника, 1937","images/146.webp"],[3,"Жоан Миро","Карнавал Арлекина, 1925","images/147.webp"],[3,"Рене Магритт","Влюбленные, 1928","images/148.webp"],[3,"Сальвадор Дали","Постоянство памяти, 1931","images/149.webp"],[3,"Эдвард Мунк","Крик, 1893","images/150.webp"],[3,"Василий Кандинский","Впечатление III (Концерт), 1911","images/151.webp"],[3,"Франц Марк","Синие лошади, 1911","images/152.webp"],[3,"Отто Дикс","Портрет журналистки Сильвии фон Харден, 1926","images/153.webp"],[3,"Джакомо Балла","Динамизм собаки на поводке, 1912","images/154.webp"],[3,"Умберто Боччони","Уникальные формы непрерывности в пространстве, 1931","images/155.webp"]]
+;
+const $=s=>document.getElementById(s),labels=['Китай','Япония','Корея','Европа','Вперемешку'];
+const key='blitz.arts.mistakes.v1';
+let errors=new Set(),m,current,round,pos,historyList=[];
+function warn(){$('notice').hidden=false}
+try{errors=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>Number.isInteger(i)&&works[i]))}catch{warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify([...errors]))}catch{warn()}}
+labels.push('Повторение ошибок');
+function pool(){return works.filter((w,i)=>m===5?errors.has(i):m===4||w[0]===m)}
+function updateMenu(){
+ $('review').disabled=!errors.size;
+ $('total').textContent=errors.size?'К повторению — '+errors.size:'После ответа нажмите «Не знаю», чтобы добавить работу сюда.';
+ $('review').querySelector('b').hidden=!errors.size
+}
+labels.forEach((label,i)=>{
+ const btn=document.createElement('button');btn.className='choice';
+ if(i===5){
+ btn.id='review';btn.innerHTML='<span class="label"><strong>Повторение ошибок</strong><small id="total"></small><b aria-hidden="true">→</b></span>'
+ }else{
+ const n=works.filter(w=>i===4||w[0]===i).length;
+ btn.innerHTML='<span class="cover"></span><span class="label"><strong>'+label+'</strong><small>'+n+' работ'+(i===2?'ы':'')+'</small><b aria-hidden="true">→</b></span>';
+ for(const j of [[17],[88],[50],[131],[42,72,63,105]][i]){
+ let img=new Image();img.alt='';img.src=works[j][3];btn.firstChild.append(img)}
+ }
+ btn.onclick=()=>{m=i;historyList=[];current=null;$('home').hidden=true;$('quiz').hidden=false;$('mode').textContent=label;start();$('action').focus({preventScroll:true})};
+ $('menu').append(btn)
+});
+updateMenu();
+function start(){
+ round=pool();if(!round.length)return menu();
+ for(let i=round.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[round[i],round[j]]=[round[j],round[i]]}
+ if(round[0]===current)round.push(round.shift());
+ pos=0;show()
+}
+function show(){
+ current=round[pos];
+ $('count').textContent=(pos+1)+' из '+round.length;
+ $('answer').hidden=$('mark').hidden=true;
+ $('picture').src=current[3];
+ $('action').className='button';
+ $('action').textContent=current[1]?'Узнать автора':'Показать подпись';
+ $('prev').disabled=!historyList.length;
+ $('shuffle').disabled=pool().length<2
+}
+function remember(){historyList.push([round,pos]);if(historyList.length>500)historyList.shift()}
+function buttons(){
+ const marked=errors.has(works.indexOf(current));
+ $('mark').setAttribute('aria-pressed',String(marked)); $("mark").title=marked?"Снять отметку и убрать из повторения":"Добавить в повторение ошибок";
+ $('mark').textContent=marked?'Убрать из ошибок':'Не знаю';
+ $('action').textContent=m===5&&!errors.size?'В меню':pos+1<round.length?'Дальше':'Новый круг';
+ $('shuffle').disabled=pool().length<2
+}
+$('mark').onclick=()=>{
+ const id=works.indexOf(current);
+ if(errors.has(id))errors.delete(id);else errors.add(id);
+ save();updateMenu();buttons()
+};
+$('prev').onclick=()=>{if(historyList.length){[round,pos]=historyList.pop();show()}};
+$('shuffle').onclick=()=>{remember();start()};
+$('action').onclick=()=>{
+ if(!$('answer').hidden){
+ remember();pos++;
+ if(m===5)while(pos<round.length&&!errors.has(works.indexOf(round[pos])))pos++;
+ return pos<round.length?show():start()
+ }
+ const [country,author,title]=current;
+ $('name').textContent=author||title;
+ $('caption').textContent=[author?title:'Автор не указан',m>=4?labels[country]:''].filter(Boolean).join(' · ');
+ $('answer').hidden=$('mark').hidden=false;
+ buttons();$('action').classList.add('button--secondary')
+};
+function menu(){$('quiz').hidden=true;$('home').hidden=false;updateMenu();$('menu').children[m].focus({preventScroll:true})}
+$('back').onclick=menu;
+document.addEventListener('keydown',e=>{
+ if($('quiz').hidden||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape')menu();
+ if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}
+ if(e.key==='ArrowRight'||(e.code==='Space'&&(e.target===$('action')||e.target.tagName!=='BUTTON'))){e.preventDefault();$('action').click()}
+})
+</script></body></html>
+
+
+
+
+
+
+
